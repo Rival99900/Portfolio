@@ -112,21 +112,21 @@
     <!-- 3. Captures d'écran -->
     <section id="captures" class="carte">
       <h2>Captures d'écran</h2>
-      <p>Les captures viennent du README du dépôt. Les sauvegardes affichées sont des exemples.</p>
+      <p>Les animations viennent du README du dépôt (v0.8.0). Les sauvegardes affichées sont des exemples.</p>
 
       <figure>
-        <img src="../images/bloodborne-editeur.webp" alt="Fenêtre de l'éditeur : liste de l'inventaire, sauvegarde userdata0001 chargée, bouton Save changes en haut à droite." width="900" height="472" loading="lazy">
-        <figcaption>Vue d'ensemble (v0.7.5) : sauvegarde chargée, aucune modification en attente, liste de l'inventaire.</figcaption>
+        <img src="../images/bloodborne-editeur.webp" alt="Vue d'ensemble de l'éditeur v0.8.0 : inventaire, catégories Items, Character et World, bouton Save changes en haut à droite." width="900" height="473" loading="lazy">
+        <figcaption>Vue d'ensemble (v0.8.0) : une animation qui parcourt les écrans de l'éditeur, de l'inventaire aux boss et aux autels de calices.</figcaption>
       </figure>
 
       <figure>
-        <img src="../images/bloodborne-gem-forge.webp" alt="Fenêtre d'édition d'une gemme : image de la gemme, forme Radial, qualité 1 et six effets." width="900" height="473" loading="lazy">
-        <figcaption>Gem Forge (capture de la v0.7.0) : une gemme de sang en édition, avec sa forme, sa qualité et ses six effets.</figcaption>
+        <img src="../images/bloodborne-gem-forge.webp" alt="Gem Forge : sélection d'une gemme dans l'inventaire, puis édition de sa forme, de sa qualité et de ses effets." width="900" height="473" loading="lazy">
+        <figcaption>Gem Forge (v0.8.0) : une gemme choisie dans l'inventaire, puis son édition dans le Gem Forge, avec la bibliothèque de presets.</figcaption>
       </figure>
 
       <figure>
-        <img src="../images/bloodborne-outils.webp" alt="Page Outils : boutons Trophées, Gem finder et Compare two saves, puis les trophées Hunter's Essence et Hunter's Craft." width="900" height="473" loading="lazy">
-        <figcaption>Page Outils (v0.7.5) : trophées de collection et recherche de gemmes par effet.</figcaption>
+        <img src="../images/bloodborne-outils.webp" alt="Page Outils : trophées Hunter's Essence, Hunter's Craft et Weapon Master, recherche de gemmes et comparaison de deux sauvegardes." width="900" height="473" loading="lazy">
+        <figcaption>Page Outils (v0.8.0) : trophées de collection, recherche de gemmes par effet et comparaison de deux sauvegardes.</figcaption>
       </figure>
     </section>
 
@@ -156,7 +156,7 @@ src-tauri/    cœur Rust (commandes, lecture et écriture des sauvegardes)
       <ul>
         <li><strong>Vitest</strong> (<code>npm test</code>) pour la logique en JavaScript.</li>
         <li><strong>ESLint</strong> (<code>npm run lint</code>) et <strong>Prettier</strong> (<code>npm run format</code>) gardent le code lisible et uniforme.</li>
-        <li>Les tests d'interface avec Playwright sont en préparation pour la prochaine version.</li>
+        <li>Tests d'interface avec Playwright (<code>npm run test:ui</code>), sur un faux backend.</li>
         <li><strong>Tests Rust</strong> (<code>cargo test</code>) et <strong>Clippy</strong> avec <code>-D warnings</code> : aucun avertissement n'est toléré.</li>
         <li><code>npm run validate</code> vérifie les traductions, les fonctionnalités et les notes de version.</li>
       </ul>
