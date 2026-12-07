@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GarlicTransfer Enhanced (projet personnel) : fork de GarlicTransfer pour télécharger, modifier et renvoyer les sauvegardes d'une PS5 sans jailbreak. Fonctions, technique, tests et crédits.">
+  <title>GarlicTransfer Enhanced – Albert</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+</head>
+<body>
+
+  <!-- En-tête de la page projet -->
+  <header class="hero">
+    <div class="hero-contenu">
+      <p class="etiquette"><a href="../index.html" style="color:#fff">← Retour au portfolio</a></p>
+      <h1>GarlicTransfer Enhanced</h1>
+      <p class="accroche">
+        Télécharger les sauvegardes d'une PS5 sur le PC, les modifier et les renvoyer à la console, sans jailbreak.
+        C'est mon fork de GarlicTransfer, pensé pour les débutants, publié sur GitHub avec des versions à télécharger.
+      </p>
+      <ul class="tags" aria-label="Technologies">
+        <li>Electron</li>
+        <li>Python</li>
+        <li>C</li>
+        <li>Android</li>
+        <li>iOS (alpha)</li>
+        <li>GitHub Actions</li>
+      </ul>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Sections de la page projet">
+    <ul>
+      <li><a href="#resume">En bref</a></li>
+      <li><a href="#fonctions">Fonctions</a></li>
+      <li><a href="#captures">Captures</a></li>
+      <li><a href="#technique">Technique</a></li>
+      <li><a href="#tests">Tests et publication</a></li>
+      <li><a href="#bilan">Ce que j'ai appris</a></li>
+      <li><a href="#liens">Liens et crédits</a></li>
+    </ul>
+  </nav>
+
+  <main class="conteneur">
+
+    <!-- 1. En bref -->
+    <section id="resume" class="carte">
+      <h2>En bref</h2>
+      <p>
+        GarlicTransfer Enhanced est un fork de <em>GarlicTransfer</em>, créé par earthonion. L'appli parle à la PS5 par le
+        protocole Data Transfer de Sony : elle télécharge les sauvegardes sur le PC, permet de les éditer et les renvoie
+        à une console à jour. Les clés nécessaires viennent soit du service GarlicSaves, tenu par des volontaires, soit
+        d'une PS5 jailbreakée à soi.
+      </p>
+      <p>
+        Le fork garde le cœur de GarlicTransfer et ajoute surtout une interface pour les débutants, des mises à jour
+        automatiques et plusieurs corrections. Il s'installe à côté de l'outil d'origine, avec son propre dossier de données.
+      </p>
+      <div class="encadre">
+        <strong>Attention :</strong> c'est un logiciel de recherche. <strong>Sauvegarde tes sauvegardes avant tout envoi</strong> :
+        un envoi peut écraser ou supprimer des données sur la console. La page Aide de l'appli explique pourquoi.
+      </div>
+    </section>
+
+    <!-- 2. Fonctions -->
+    <section id="fonctions" class="carte">
+      <h2>Ce que fait l'appli</h2>
+      <div class="grille">
+        <article class="carte-mini">
+          <h3>Trouver et appairer la PS5</h3>
+          <p>Recherche de la console sur le réseau local, ou saisie de son adresse IP. L'appairage se fait une fois, puis les sauvegardes s'affichent.</p>
+        </article>
+        <article class="carte-mini">
+          <h3>Télécharger et renvoyer</h3>
+          <p>Une ou plusieurs sauvegardes à la fois, vers le PC ou vers l'utilisateur de son choix. Un assistant aide à remplacer une sauvegarde déjà présente sur la console.</p>
+        </article>
+        <article class="carte-mini">
+          <h3>Bibliothèque locale</h3>
+          <p>Recherche, import, export et export en ZIP déchiffré. Une bibliothèque sur une clé USB ou une carte SD en FAT32 ou exFAT fonctionne aussi.</p>
+        </article>
+        <article class="carte-mini">
+          <h3>Éditeur de sauvegardes</h3>
+          <p>Déchiffrer, modifier les fichiers, rechiffrer, changer le compte associé à une sauvegarde et changer de région (ReRegion).</p>
+        </article>
+        <article class="carte-mini">
+          <h3>Pensé pour les débutants</h3>
+          <p>Thème Garlic Classic par défaut, liste « Pour bien commencer », page Aide, et un journal lisible dont les détails techniques restent accessibles sur demande.</p>
+        </article>
+        <article class="carte-mini">
+          <h3>Mises à jour automatiques</h3>
+          <p>L'installateur Windows, l'exe portable et l'AppImage Linux s'installent seuls, après contrôle d'une somme SHA-256. Sur macOS et avec le .deb, l'appli ouvre la page de la version.</p>
+        </article>
+      </div>
+
+      <h3>Ce que le fork ajoute à GarlicTransfer</h3>
+      <ul>
+        <li><strong>Suivi de la PS5</strong> : l'appli vérifie que la console répond après chaque transfert et toutes les 30 secondes au repos. L'appairage repart tout seul après un redémarrage de la PS5.</li>
+        <li><strong>Envois qui ne bloquent plus</strong> : si la PS5 ferme Data Transfer une fois les sauvegardes envoyées, l'envoi se termine au lieu de bloquer l'appli.</li>
+        <li><strong>Sauvegarder vite</strong> : « Back Up All Saves » en un clic, et dépôt d'un fichier, d'un dossier ou d'un ZIP sur la page Envoi.</li>
+        <li><strong>Historique</strong> de chaque téléchargement et envoi, avec « Renvoyer ces sauvegardes ».</li>
+        <li><strong>Statistiques GarlicSaves</strong> (file d'attente, workers en ligne) dans la barre latérale, avec un tableau de bord complet.</li>
+        <li><strong>Réglages transférables</strong> : export et import vers un autre PC, sans la clé GarlicSaves ni les appairages.</li>
+        <li><strong>Interface en 25 langues</strong>, et démarrage plus rapide que l'original.</li>
+        <li><strong>Corrections proposées à l'original</strong> sous forme de pull requests, comme l'appairage mémorisé ou un échec d'envoi après renumérotation des sauvegardes.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Captures d'écran -->
+    <section id="captures" class="carte">
+      <h2>Captures d'écran</h2>
+      <p>Ces captures viennent du README du dépôt. Les sauvegardes affichées sont des exemples, sans données personnelles.</p>
+
+      <figure>
+        <img src="../images/garlictransfer-console.webp" alt="Page Console avec la liste « Pour bien commencer » (thème Garlic Classic)." width="1280" height="820" loading="lazy">
+        <figcaption>La page Console : une liste de démarrage qui se coche au fur et à mesure.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/garlictransfer-upload.webp" alt="Page Envoi avec le mode d'emploi et l'assistant de remplacement d'une sauvegarde." width="1280" height="820" loading="lazy">
+        <figcaption>La page Envoi, avec l'assistant pour remplacer une sauvegarde déjà présente sur la PS5.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/garlictransfer-aide.webp" alt="Page Aide de l'application." width="1280" height="820" loading="lazy">
+        <figcaption>La page Aide : sécurité, GarlicSaves et les messages les plus courants.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/garlictransfer-journal.webp" alt="Journal d'activité avec des messages en clair." width="1280" height="820" loading="lazy">
+        <figcaption>Le journal d'activité : chaque étape d'un transfert, en clair.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. Technique -->
+    <section id="technique" class="carte">
+      <h2>Technique</h2>
+      <p>
+        L'appli combine trois mondes : une interface de bureau, un backend Python qui parle au protocole de la PS5, et un
+        petit worker natif en C.
+      </p>
+      <ul>
+        <li><strong>Electron</strong> : l'application de bureau, avec les pages, le journal et les réglages.</li>
+        <li><strong>Python</strong> : le vrai backend, malgré le nom du dossier <code>poc/</code>. Il gère le protocole Data Transfer, la bibliothèque et l'éditeur.</li>
+        <li><strong>C</strong> : un worker natif, dans <code>poc/local_worker</code>.</li>
+        <li><strong>Android et iOS</strong> : deux ports à part. Le port iOS est en alpha et ne se teste pas sous Linux.</li>
+      </ul>
+      <pre><code>electron/   application de bureau (electron/enhanced/ : ce que le fork ajoute)
+poc/        backend Python (protocole, bibliothèque, éditeur) et worker C
+android/    port Android
+ios/        port iOS (alpha)
+build/      icônes et empaquetage
+scripts/    contrôles, traductions et lancement des tests
+tests/      tests Node, Python et PowerShell</code></pre>
+      <p>
+        Un choix important : les ajouts du fork sont isolés dans des fichiers séparés. Ainsi, les nouvelles versions de
+        GarlicTransfer se récupèrent avec <code>git merge upstream/main</code> sans tout réécrire.
+      </p>
+    </section>
+
+    <!-- 5. Tests et publication -->
+    <section id="tests" class="carte">
+      <h2>Tests et publication</h2>
+      <h3>Tests</h3>
+      <ul>
+        <li><code>npm run verify</code> lance tout ce que lance la CI : vérification de la syntaxe, ESLint, et les tests Node, Python et du worker.</li>
+        <li>Les textes des 25 langues sont vérifiés : si une traduction manque ou si un paramètre n'est pas repris, les tests échouent.</li>
+        <li>Les captures sont produites par des scripts Playwright, à refaire quand l'interface change.</li>
+        <li>Le port Android se teste à part, avec <code>./gradlew :core:test</code>.</li>
+      </ul>
+      <h3>Publication</h3>
+      <ul>
+        <li>La CI tourne sur Ubuntu, Windows, macOS (Intel) et Android, à chaque pull request, sur les tags de version et à la demande.</li>
+        <li>Un tag de version lance le workflow de publication : installateur Windows, exe portable, DMG macOS, AppImage et .deb Linux, APK, et IPA iOS non signé, avec les notes de version et les crédits.</li>
+        <li>Les mises à jour sont vérifiées par somme SHA-256 avant d'être installées. Sans somme, rien ne s'installe.</li>
+      </ul>
+      <div class="encadre">
+        <strong>Un piège rencontré :</strong> les runners macOS arm64 de GitHub restaient des heures en file d'attente.
+        Le contrôle arm64 a donc été retiré du workflow de publication, et le contrôle Intel est resté.
+      </div>
+    </section>
+
+    <!-- 6. Bilan -->
+    <section id="bilan" class="carte">
+      <h2>Ce que j'ai appris</h2>
+      <ul>
+        <li>Maintenir un fork qui reste fusionnable avec le projet d'origine.</li>
+        <li>Traduire une interface dans 25 langues, et laisser les tests vérifier qu'aucun texte ne manque.</li>
+        <li>Publier une application : CI sur plusieurs systèmes, installateurs, mise à jour contrôlée par somme de contrôle.</li>
+        <li>Respecter la licence GPL-3.0 et créditer les auteurs d'origine.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Liens et crédits -->
+    <section id="liens" class="carte">
+      <h2>Liens et crédits</h2>
+      <h3>Code et téléchargement</h3>
+      <ul>
+        <li><a href="https://github.com/Rival99900/GarlicTransferEnhanced" target="_blank" rel="noopener">Dépôt GitHub du fork</a></li>
+        <li><a href="https://github.com/Rival99900/GarlicTransferEnhanced/releases" target="_blank" rel="noopener">Versions à télécharger (Releases)</a></li>
+        <li><a href="https://github.com/earthonion/GarlicTransfer" target="_blank" rel="noopener">GarlicTransfer d'origine (earthonion)</a></li>
+      </ul>
+      <h3>Services</h3>
+      <ul>
+        <li><a href="https://garlicsaves.com" target="_blank" rel="noopener">GarlicSaves</a> (clés PPR et file de volontaires)</li>
+        <li><a href="https://ko-fi.com/rival960" target="_blank" rel="noopener">Soutenir le projet sur Ko-fi</a></li>
+      </ul>
+      <h3>Crédits</h3>
+      <ul>
+        <li><strong>earthonion</strong> : GarlicTransfer et GarlicSaves.</li>
+        <li><strong>Skiller (SkillerCMP)</strong> : skins, mise en page CMP et éditeur de sauvegardes dans le projet d'origine.</li>
+        <li><strong>jxz4y</strong> : le port iOS.</li>
+        <li><strong>m2k7m</strong> : ReRegion, utilisé par l'app iOS.</li>
+        <li><strong>nobunaga_ita</strong> : tests du worker local sur une PS5 jailbreakée.</li>
+        <li><strong>andshrew</strong> : données de noms de jeux PS4 et PS5 (licence MIT).</li>
+      </ul>
+      <p>Projet sous licence GPL-3.0, comme GarlicTransfer. Projet non officiel, non affilié à Sony.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Albert – <a href="../index.html">Retour au portfolio</a></p>
+  </footer>
+
+</body>
+</html>
