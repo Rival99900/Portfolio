@@ -99,11 +99,16 @@
         <li><strong>Envois qui ne bloquent plus</strong> : si la PS5 ferme Data Transfer une fois les sauvegardes envoyées, l'envoi se termine au lieu de bloquer l'appli.</li>
         <li><strong>Sauvegarder vite</strong> : « Back Up All Saves » en un clic, et dépôt d'un fichier, d'un dossier ou d'un ZIP sur la page Envoi.</li>
         <li><strong>Historique</strong> de chaque téléchargement et envoi, avec « Renvoyer ces sauvegardes ».</li>
-        <li><strong>Statistiques GarlicSaves</strong> (file d'attente, workers en ligne) dans la barre latérale, avec un tableau de bord complet.</li>
+        <li><strong>Statistiques GarlicSaves</strong> : la file gratuite (<em>XX/250</em>) ou la file prioritaire quand elle est active, avec les tâches en cours et les requêtes par minute. La barre latérale affiche la même file que le tableau de bord.</li>
         <li><strong>Réglages transférables</strong> : export et import vers un autre PC, sans la clé GarlicSaves ni les appairages.</li>
         <li><strong>Interface en 25 langues</strong>, et démarrage plus rapide que l'original.</li>
+        <li><strong>Android</strong> : un bloc « Détails techniques » au-dessus du journal, et « Copier le journal » pour signaler un problème. Quand un transfert échoue, le message indique l'étape concernée.</li>
         <li><strong>Corrections proposées à l'original</strong> sous forme de pull requests, comme l'appairage mémorisé ou un échec d'envoi après renumérotation des sauvegardes.</li>
       </ul>
+      <p>
+        Version actuelle : <strong>0.4.52</strong>, basée sur GarlicTransfer 0.4.24 et sur le port iOS de jxz4y 0.4.24.
+        Le fichier CHANGELOG.md du dépôt détaille chaque version.
+      </p>
     </section>
 
     <!-- 3. Captures d'écran -->
@@ -167,6 +172,7 @@ tests/      tests Node, Python et PowerShell</code></pre>
         <li>Les textes des 25 langues sont vérifiés : si une traduction manque ou si un paramètre n'est pas repris, les tests échouent.</li>
         <li>Les captures sont produites par des scripts Playwright, à refaire quand l'interface change.</li>
         <li>Le port Android se teste à part, avec <code>./gradlew :core:test</code>.</li>
+        <li>Un message d'erreur trop vague (« Connection reset ») a été remplacé par le nom de l'étape qui échoue : c'est ce qui permet de savoir où un transfert s'arrête.</li>
       </ul>
       <h3>Publication</h3>
       <ul>
